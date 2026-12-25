@@ -662,15 +662,15 @@ export function showFreeIpResult(ip) {
         <div class="skipped-ips-panel-label">Skipped IPs — click to remove</div>
         <div class="skipped-ips-list">
           ${ignoredIps.map(skipped => `
-            <button class="skipped-ip-btn" data-ip="${skipped}">${skipped}</button>
+            <button class="skipped-ip-btn" data-ip="${escapeHtml(skipped)}">${escapeHtml(skipped)}</button>
           `).join('')}
         </div>
       </div>
     ` : ''}
     <div class="free-port-content">
       <span class="free-port-label">Next free IP:</span>
-      <code class="free-port-number">${ip}</code>
-      <button class="copy-port-button" data-tooltip="Copy to clipboard" data-port="${ip}">
+      <code class="free-port-number">${escapeHtml(ip)}</code>
+      <button class="copy-port-button" data-tooltip="Copy to clipboard" data-port="${escapeHtml(ip)}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
