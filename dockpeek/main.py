@@ -679,7 +679,7 @@ def export_json():
         "containers": []
     }
     for c in filtered_containers:
-        export_container = {k: v for k, v in c.items() if k in ['name', 'server', 'stack', 'image', 'status', 'exit_code', 'custom_url']}
+        export_container = {k: v for k, v in c.items() if k in ['name', 'server', 'stack', 'image', 'status', 'exit_code', 'custom_url', 'ip_address']}
         if c.get("ports"): 
             export_container["ports"] = c["ports"]
         if c.get("traefik_routes"): 
